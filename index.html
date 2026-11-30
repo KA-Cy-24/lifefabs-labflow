@@ -17,30 +17,32 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Lifefabs LabFlow home">
       <img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt="">
-      <span><strong>Lifefabs LabFlow</strong><small>LABFLOW / HYBRID LAB</small></span>
+      <span><strong>Lifefabs LabFlow</strong></span>
     </a>
     <nav class="top-nav" aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a>
-      <a href="ot2.html">OT-2 protocol lab</a>
-      <a href="food-dyes.html">Food-dye simulation</a>
+      <!--<a class="active" href="index.html">Home</a>-->
+      <a href="ot2.html">Opentrons Protocol Designer</a>
+      <a href="food-dyes.html">Electrophoresis Simulator</a>
     </nav>
     <a class="header-link" href="https://pages.htgaa.org/2026a/course-pages/weeks/index.print.html" target="_blank" rel="noreferrer">Course reference <span aria-hidden="true">↗</span></a>
-      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to bright theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Bright mode</span></button>
+      <!--<button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to bright theme" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Bright mode</span>
+      </button>-->
   </header>
 
   <main>
     <section class="hero home-hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> OPEN EDUCATIONAL LAB RESOURCES</p>
-        <h1>From digital design<br><em>to physical evidence.</em></h1>
+        <!--<p class="eyebrow"><span class="status-dot"></span> OPEN EDUCATIONAL LAB RESOURCES</p>-->
+        <h1>Lifefabs<br><em>LabFlow</em></h1>
         <p class="hero-lede">Lifefabs LabFlow provides open educational tools for laboratory automation, experimental planning, and data interpretation across hybrid learning environments.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="ot2.html">Open the OT-2 workbench <span>→</span></a>
-          <a class="button button-quiet" href="#weeks">Browse weekly tools</a>
+          <a class="button button-primary" href="ot2.html">Open the Protocol Visualiser <span>→</span></a>
+          <!--<a class="button button-quiet" href="#weeks">Browse weekly tools</a>-->
         </div>
-        <div class="hero-footnote"><span class="tiny-lock">◎</span> Browser-based educational tools · No robot connection required for planning and visualization</div>
+        <div class="hero-footnote"><span class="tiny-lock">◎</span> Lifefabs LabFlow: No-code Opentrons. Protocol visualisation and hybrid analysis. All in one place.</div>
       </div>
-      <div class="hero-art" aria-label="Abstract illustration of a robot moving a pipette between labware">
+      <!--<div class="hero-art" aria-label="Abstract illustration of a robot moving a pipette between labware">
         <div class="art-grid"></div>
         <div class="art-label label-top">DESIGN / BUILD / TEST</div>
         <svg class="robot-art" viewBox="0 0 560 410" role="img" aria-label="Illustrated pipette gantry, deck slots and liquid-handling path">
@@ -88,23 +90,23 @@
         </svg>
         <div class="art-label label-bottom">COORDINATES · COMMANDS · EVIDENCE</div>
         <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
-      </div>
+      </div>-->
     </section>
 
-    <section class="value-strip" aria-label="Project principles">
+    <!--<section class="value-strip" aria-label="Project principles">
       <div><span class="strip-index">01</span><strong>Learn by modelling</strong><p>Explore experimental models before laboratory implementation.</p></div>
       <div><span class="strip-index">02</span><strong>Bridge code to hardware</strong><p>Connect protocol commands with labware and deck layouts.</p></div>
       <div><span class="strip-index">03</span><strong>Work as a hybrid team</strong><p>Support coordinated planning, execution, and analysis.</p></div>
-    </section>
+    </section>-->
 
     <section class="section-block" id="weeks">
       <div class="section-heading">
-        <div><p class="eyebrow">THE COURSE LIBRARY</p><h2>Explore the course modules</h2></div>
+        <div><p class="eyebrow">LABFLOW TOOLSHED</p><h2>Tools for simulation and analysis</h2></div>
         <p class="section-aside">Browse laboratory activities and interactive resources organized by course week. Additional modules will be introduced as they become available.</p>
       </div>
       <div class="week-grid">
         <article class="week-card week-card-featured">
-          <div class="week-card-top"><span class="week-number">W02</span><span class="tag tag-live"><span class="status-dot"></span> Prototype available</span></div>
+          <!--<div class="week-card-top"><span class="week-number">W02</span><span class="tag tag-live"><span class="status-dot"></span> Prototype available</span></div>-->
           <div class="week-illustration week-illustration-robot" aria-hidden="true">
             <svg class="deck-card-svg" viewBox="0 0 340 184" role="img" aria-label="Schematic of the OT-2's eleven deck slots">
               <path class="deck-outline" d="M42 8 H186 Q194 8 194 16 V45 H291 Q299 45 299 53 V169 Q299 176 291 176 H42 Q34 176 34 168 V16 Q34 8 42 8 Z"/>
@@ -117,37 +119,46 @@
                 <text x="78" y="92">4</text><text x="153" y="92">5</text><text x="228" y="92">6</text>
                 <text x="78" y="122">1</text><text x="153" y="122">2</text><text x="228" y="122">3</text></g>
               <path class="deck-front" d="M111 151 H160 Q168 151 168 157 Q168 163 160 163 H111 Q103 163 103 157 Q103 151 111 151 Z"/>
-              <text class="deck-meta" x="235" y="19">BACK ↑</text><text class="deck-meta" x="228" y="165">OT-2 / 11 SLOTS</text>
+              <text class="deck-meta" x="235" y="19">WASTE</text><text class="deck-meta" x="200" y="165">OT-2 / 11 SLOTS</text>
             </svg>
           </div>
-          <p class="card-kicker">Electrophoresis · Automation</p>
-          <h3>OT-2 Protocol Lab</h3>
-          <p>Configure OT-2 hardware, compose liquid-handling workflows with visual blocks, generate Python protocols, and inspect supported commands and deck positions.</p>
-          <div class="card-meta"><span>2D / 3D coordinate views</span><span>OT-2 first</span></div>
-          <a class="card-link" href="ot2.html">Enter the workbench <span>↗</span></a>
+          <p class="card-kicker">Design - Simulation - Automation</p>
+          <h3>OT-2 Protocol Designer</h3>
+          <p>Opentrons Protocol Designer is a no-code tool which allows you to design protocols using drag and drop format and sanity-check protocols with a visual viewport of the robot's deck. No python coding required. Use this for all weeks labs.</p>
+          <div class="card-meta"><span>Interactive tool</span><span>OT-2 supported only</span></div>
+          <button class="button"><a href="ot2.html">Launch</a></button>
         </article>
         <article class="week-card">
-          <div class="week-card-top"><span class="week-number">W02</span><span class="tag tag-live"><span class="status-dot"></span> Simulator available</span></div>
+          <!--<div class="week-card-top"><span class="week-number">W02</span><span class="tag tag-live"><span class="status-dot"></span> Simulator available</span></div>-->
           <div class="week-illustration week-illustration-gel" aria-hidden="true"><div class="gel-lanes"><span></span><span></span><span></span><span></span><span></span></div><div class="gel-arrow"></div></div>
-          <p class="card-kicker">Electrophoresis · Frugal lab</p>
-          <h3>Food-dye electrophoresis</h3>
+          <p class="card-kicker">Simulation</p>
+          <h3>Electrophoresis Simulator</h3>
           <p>Explore six E-number food colorants and configurable mixtures in an interactive electrophoresis model with voltage, gel concentration, run time, and migration controls.</p>
           <div class="card-meta"><span>Interactive model</span><span>Accessible materials</span></div>
-          <a class="card-link" href="food-dyes.html">Launch the interactive simulator <span>↗</span></a>
+          <button class="button"><a href="food-dyes.html">Launch</a></button>
         </article>
         <article class="week-card week-card-muted">
-          <div class="week-card-top"><span class="week-number">W03+</span><span class="tag">Future module</span></div>
+          <!--<div class="week-card-top"><span class="week-number">W03+</span><span class="tag">Future module</span></div>-->
           <div class="week-illustration week-illustration-empty" aria-hidden="true"><div class="empty-ring">+</div><div class="empty-orbit"></div></div>
-          <p class="card-kicker">Upcoming course resources</p>
-          <h3>Week 3 and beyond</h3>
+          <p class="card-kicker">Analysis</p>
+          <h3>Protein DBTL Analyser</h3>
           <p>Additional laboratory modules are in preparation. Future releases may include interactive simulations, protocol-design exercises, and data-analysis resources aligned with upcoming course activities.</p>
+          <div class="card-meta"><span>In development</span><span>Course resources</span></div>
+          <button class="button"><a href="setup.html">View platform documentation</a></button>
+        </article>
+        <article class="week-card week-card-muted">
+          <!--<div class="week-card-top"><span class="week-number">W03+</span><span class="tag">Future module</span></div>-->
+          <div class="week-illustration week-illustration-empty" aria-hidden="true"><div class="empty-ring">+</div><div class="empty-orbit"></div></div>
+          <p class="card-kicker">Analysis - Design</p>
+          <h3>Week 3 and beyond</h3>
+          <p>Lorem ipsum.</p>
           <div class="card-meta"><span>In development</span><span>Course resources</span></div>
           <a class="card-link" href="setup.html">View platform documentation <span>↗</span></a>
         </article>
       </div>
     </section>
 
-    <section class="section-block workflow-section">
+    <!--<section class="section-block workflow-section">
       <div class="section-heading">
         <div><p class="eyebrow">THE HYBRID MODEL</p><h2>One experiment, complementary roles.</h2></div>
         <p class="section-aside">Hybrid laboratory activities connect remote experimental design and protocol review with in-person execution, observation, and shared interpretation.</p>
@@ -160,17 +171,17 @@
         <div class="role-card role-operator"><span class="role-label">IN-PERSON CL · OPERATOR</span><h3>Execute + observe</h3><ul><li>Verify physical setup</li><li>Run approved protocol</li><li>Return evidence + deviations</li></ul></div>
       </div>
       <div class="principle-note"><span class="note-icon">i</span><p><strong>Design rule:</strong> the visualiser describes the path implied by supported commands and labware geometry. It does not know the real robot's calibration state or certify a protocol for execution.</p><a href="ot2.html">Explore the coordinate model →</a></div>
-    </section>
+    </section>-->
 
-    <section class="final-cta">
+    <!--<section class="final-cta">
       <div><p class="eyebrow">START WITH THE CORE TOOL</p><h2>Make the protocol visible.</h2><p>Build and review liquid-handling workflows with hardware-linked deck visualization, generated Python, and explicit validation boundaries.</p></div>
       <a class="button button-light" href="ot2.html">Launch OT-2 Protocol Lab <span>→</span></a>
-    </section>
+    </section>-->
   </main>
 
   <footer class="site-footer">
     <div class="footer-brand"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><strong>Lifefabs LabFlow</strong></div>
-    <p>Educational software · Protocols require official validation, calibration checks, and appropriate laboratory supervision.</p>
+    <!--<p>Educational software · Protocols require official validation, calibration checks, and appropriate laboratory supervision.</p>-->
     <div class="footer-links"><a href="https://docs.opentrons.com/python-api/robot-position/" target="_blank" rel="noreferrer">Position API ↗</a><a href="https://docs.opentrons.com/ot-2/calibration/robot-calibration/" target="_blank" rel="noreferrer">Calibration ↗</a><a href="assets/ot2-quick-start-guide.pdf" target="_blank">OT-2 Quick Start PDF ↗</a></div>
   </footer>
 </body>

@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070d">
-  <meta name="description" content="LifeFabs OT-2 protocol builder, code inspection and coordinate visualisation prototype.">
-  <title>OT-2 Protocol Lab — Lifefabs LabFlow</title>
+  <meta name="description" content="Design OT-2 protocols with visual blocks, inspect Python, define labware and explore protocol examples for Lifefabs HTGAA labs.">
+  <title>Opentrons Protocol Designer | Lifefabs LabFlow</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-theme.css">
   <link rel="stylesheet" href="styles-instrument-gallery.css">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles-composer.css">
   <link rel="stylesheet" href="styles-visual-flow.css">
   <link rel="stylesheet" href="labflow-phase1.css">
-  
+
   <script src="js/labflow-geometry.js" defer></script>
   <script src="js/labflow-phase1.js" defer></script>
   <script src="js/theme.js" defer></script>
@@ -23,31 +23,50 @@
   <script type="module" src="js/ot2.js"></script>
   <script type="module" src="js/labflow-recovery-ui.js"></script>
   <script src="js/official-sim-client.js" defer></script>
+  <link rel="stylesheet" href="styles-designer-ux.css">
+  <!-- labflow-designer-ux-v1 -->
 </head>
-<body class="lab-body">
+<body class="lab-body lf-designer-page">
   <header class="site-header lab-header">
-    <a class="brand" href="index.html"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><span><strong>Lifefabs LabFlow</strong><small>LABFLOW / HYBRID LAB</small></span></a>
-    <nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="ot2.html">OT-2 protocol lab</a><a href="food-dyes.html">Food-dye simulation</a></nav>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><span><strong>Lifefabs LabFlow</strong></span></a>
+    <nav class="top-nav" aria-label="Main navigation"><!---<a href="index.html">Home</a>---><a class="active" href="ot2.html">Opentrons Protocol Designer</a><a href="food-dyes.html">Electrophoresis Simulator</a></nav>
     <a class="header-link" href="https://docs.opentrons.com/" target="_blank" rel="noreferrer">Official documentation ↗</a>
-      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to bright theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Bright mode</span></button>
+      <!--<button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to bright theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Bright mode</span></button>-->
   </header>
 
   <section class="workbench-hero">
-    <div><p class="eyebrow"><span class="status-dot"></span> WEEK 02 / PROTOCOL VISUALISER</p><h1>Make the robot's next move visible.</h1><p>Configure hardware first, then snap together colorful action blocks. Preview requested well targets and inspect the generated Python in 2D or isometric views. Flex is reserved for a later iteration.</p></div>
-    <div class="hero-status"><span class="tag tag-live">OT-2 / supported subset</span><small>Local browser prototype · no robot connection</small></div>
-  </section>
+      <div class="lf-designer-intro">
+        <h1>Opentrons Protocol Designer</h1>
+        <p>The Opentrons OT-2 is an automated liquid-handling robot used in HTGAA labs at Lifefabs. Build protocols with drag-and-drop blocks, preview each action, and share your plan with lab partners. No Python coding is required to get started. Use this designer and visualiser throughout the course.</p>
+        <p class="lf-intro-note">Designed for OT-2. This tool plans and previews protocols; it does not operate a connected robot.</p>
+      </div>
+      <div class="lf-tool-overview" aria-label="Four tools on this page">
+        <h2>Four ways to get started</h2>
+        <ol>
+          <li><strong>Build a protocol</strong><span>Connect actions on the visual canvas.</span></li>
+          <li><strong>Inspect Python</strong><span>Explore an existing Python protocol.</span></li>
+          <li><strong>Custom Devices</strong><span>Design and define custom labware.</span></li>
+          <li><strong>Protocol Library</strong><span>Find and adapt an Opentrons example.</span></li>
+        </ol>
+      </div>
+    </section>
 
   <div class="workbench-tabs" role="tablist" aria-label="Protocol work modes">
-    <button id="modeBuild" class="active" role="tab" aria-selected="true" aria-controls="builderMode">01 Build a protocol</button>
-    <button id="modeInspect" role="tab" aria-selected="false" aria-controls="inspectMode">02 Inspect Python <span>upload / paste</span></button>
-    <button id="lfDevicesTab" type="button" role="tab" aria-selected="false" aria-controls="lfStudio">03 Custom Devices</button>
-    <button id="lfLibraryTab" type="button" role="tab" aria-selected="false" aria-controls="lfLibrary">04 Protocol Library</button>
+    <button id="modeBuild" class="active" role="tab" aria-selected="true" aria-controls="builderMode">Build a protocol</button>
+    <button id="modeInspect" role="tab" aria-selected="false" aria-controls="inspectMode">Inspect Python</button>
+    <button id="lfDevicesTab" type="button" role="tab" aria-selected="false" aria-controls="lfStudio">Custom Devices</button>
+    <button id="lfLibraryTab" type="button" role="tab" aria-selected="false" aria-controls="lfLibrary">Protocol Library</button>
   </div>
 
+  <div class="lf-quick-guide">
+<details class="lf-section-guide"><summary>Quick start: choose a tool</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h13v3h10V4h13v11H29v3H19v-3H6zM6 20h13v3h10v-3h13v11H29v3H19v-3H6zM6 36h36v8H6z"/></svg><div><strong>Build a protocol</strong><p>Set up the deck, add action blocks, and check the generated Python.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h18l8 8v32H11zM29 4v8h8M17 21l-4 4 4 4m14-8 4 4-4 4m-4-10-6 14"/></svg><div><strong>Inspect Python</strong><p>Upload or paste an existing .py file, then choose Analyse code to see supported hardware and actions.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M12 16v8m6-8v5m6-5v8m6-8v5m6-5v8"/></svg><div><strong>Custom Devices</strong><p>Measure your labware or import an STL model, define the wells, then add it to the catalogue.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10C18 5 10 5 4 7v32c7-3 13-2 20 3 7-5 13-6 20-3V7c-6-2-14-2-20 3zM24 10v32M10 15h8m-8 8h8m12-8h8m-8 8h8"/></svg><div><strong>Protocol Library</strong><p>Find an Opentrons example, read its available notes, choose any required inputs, and inspect or download it.</p></div></li></ol><p class="lf-guide-note">New to LabFlow? Start with Build a protocol and follow Steps 1–4. The preview does not connect to a real robot.</p></details>
+</div>
   <main class="lab-main">
     <section id="lfStudio" class="panel lf-panel" role="tabpanel" aria-labelledby="lfDevicesTab" hidden>
-<header class="panel-header"><div><span class="panel-kicker">03 · LABWARE STUDIO</span><h2>Custom Devices</h2><p>Measure the mounted assembly, define pipette targets, and export Opentrons labware JSON.</p></div></header><div class="lf-body">
-    <p>Define the installed assembly as single-slot, single-channel OT-2 labware. A valid file is not a clearance or calibration check.</p>
+<header class="panel-header"><div><h2>Custom Devices</h2><p>Turn measurements into a labware definition for the OT-2.</p></div></header><div class="lf-body">
+
+<details class="lf-section-guide"><summary>How to define custom labware</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M12 16v8m6-8v5m6-5v8m6-8v5m6-5v8"/></svg><div><strong>Measure the assembly</strong><p>Enter its installed dimensions, or use an STL to measure its outer size. Confirm units, axes and base.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="38" height="40" rx="3"/><path d="M5 17h38M5 30h38M18 4v40M31 4v40"/><rect x="19" y="18" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></svg><div><strong>Define each well</strong><p>Enter its location, opening size, depth and liquid capacity. Preview the geometry and correct missing or incorrect values.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h18l8 8v32H11zM29 4v8h8M17 21l-4 4 4 4m14-8 4 4-4 4m-4-10-6 14"/></svg><div><strong>Export or add</strong><p>Download the labware JSON or add it to the catalogue. Return to Build to place it on the deck.</p></div></li></ol><p class="lf-guide-note">This editor describes single-slot, single-channel OT-2 labware. A valid JSON is not a clearance check or an automatic device driver.</p></details>
+
     <form id="lfForm">
     <fieldset><legend>1 · Assembly</legend><div class="lf-fields">
     <label>Display name<input name="name" required maxlength="100"></label><label>Load name<input name="loadName" pattern="[a-z0-9_]+" required placeholder="custom_sampling_fixture_v1"></label>
@@ -65,18 +84,20 @@
     <p id="lfStatus" role="status"></p></form></div>
     </section>
     <section id="lfLibrary" class="panel lf-panel" role="tabpanel" aria-labelledby="lfLibraryTab" hidden>
-<header class="panel-header"><div><span class="panel-kicker">04 · PROTOCOL LIBRARY</span><h2>Start from an Opentrons protocol</h2><p>Find an example, inspect a copy in LabFlow, or download the source to adapt locally.</p></div><a class="button button-outline button-small" href="https://github.com/Opentrons/Protocols/tree/develop" target="_blank" rel="noopener">Browse upstream ↗</a></header>
+<header class="panel-header"><div><h2>Protocol Library</h2><p>Find an example to explore or adapt.</p></div><a class="button button-outline button-small" href="https://github.com/Opentrons/Protocols/tree/develop" target="_blank" rel="noopener">Browse upstream ↗</a></header>
 <div class="lf-body">
-<aside class="lf-note"><strong>Source: Opentrons/Protocols · develop</strong><br>This is the upstream staging branch. Source may be a template, not a ready-to-run or independently verified protocol. LabFlow never executes it.</aside>
+
+<details class="lf-section-guide"><summary>How to use an existing protocol</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10C18 5 10 5 4 7v32c7-3 13-2 20 3 7-5 13-6 20-3V7c-6-2-14-2-20 3zM24 10v32M10 15h8m-8 8h8m12-8h8m-8 8h8"/></svg><div><strong>Find an example</strong><p>Pick a featured protocol, search the repository catalogue, or paste a Library or GitHub source link.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h18l8 8v32H11zM29 4v8h8M17 21l-4 4 4 4m14-8 4 4-4 4m-4-10-6 14"/></svg><div><strong>Read and select</strong><p>Choose the Python file for your robot, review available documentation, and select any required parameters.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="m15 17 4 4 8-8M15 31l4 4 8-8M30 19h4m-4 14h4"/></svg><div><strong>Inspect or download</strong><p>Open in Inspect Python to see mapped actions, or download the source. Analyse the complete file in the Opentrons App before use.</p></div></li></ol><p class="lf-guide-note">The catalogue uses Opentrons/Protocols on develop. Some files are templates or Flex protocols, not ready-to-run OT-2 scripts.</p></details>
+
 <h3>Featured protocols</h3>
 <div class="lf-fields lf-featured">
-<article class="lf-card"><span class="tag">Flex · API 2.18 fixture</span><h4>Pierce BCA Protein Assay</h4><p>The supplied copy is Flex-only. A matching upstream file has not been confirmed.</p><div class="lf-actions"><button class="button button-outline" data-lf-slug="bca_protein_assay">Find source</button><a href="https://library.opentrons.com/p/bca_protein_assay" target="_blank" rel="noopener">Library page ↗</a></div></article>
+<article class="lf-card"><span class="tag">Flex · API 2.18</span><h4>Pierce BCA Protein Assay</h4><p>The available example targets Flex. An exact repository match is not confirmed.</p><div class="lf-actions"><button class="button button-outline" data-lf-slug="bca_protein_assay">Find source</button><a href="https://library.opentrons.com/p/bca_protein_assay" target="_blank" rel="noopener">Library page ↗</a></div></article>
 <article class="lf-card"><span class="tag">OT-2 · API 2.13 template</span><h4>Luciferase Reporter Assay · Treatment</h4><p>Repository source uses a parameter helper that may be supplied by the Library download.</p><div class="lf-actions"><button class="button button-outline" data-lf-slug="sci-lucif-assay3">Load source</button><a href="https://library.opentrons.com/p/sci-lucif-assay3" target="_blank" rel="noopener">Library page ↗</a></div></article>
 <article class="lf-card"><span class="tag">Upstream match unconfirmed</span><h4>A549 Transient Transfection · Protocol 2</h4><p>Try the repository lookup, or get the published download and open it in Inspect Python.</p><div class="lf-actions"><button class="button button-outline" data-lf-slug="transient_transfection_of_A549cells_Protocol_2">Find source</button><a href="https://library.opentrons.com/p/transient_transfection_of_A549cells_Protocol_2" target="_blank" rel="noopener">Library page ↗</a></div></article>
 </div>
-<section class="lf-card"><h3>Find a protocol on develop</h3>
-<form id="lfFetchForm" class="lf-actions"><label>Protocol slug, Library link, or upstream Python file URL<input id="lfQuery" required placeholder="e.g. sci-lucif-assay3" spellcheck="false" autocapitalize="off"></label><button class="button button-outline" type="submit">Find source</button></form>
-<div class="lf-actions"><button class="button button-outline" id="lfBrowse" type="button">Load repository catalogue</button><button class="button button-outline" id="lfLocal" type="button">Inspect a local file</button></div>
+<section class="lf-card"><h3>Find a protocol</h3>
+<form id="lfFetchForm" class="lf-actions"><label>Protocol name (slug), Library link or GitHub Python URL<input id="lfQuery" required placeholder="e.g. sci-lucif-assay3" spellcheck="false" autocapitalize="off"></label><button class="button button-outline" type="submit">Find source</button></form>
+<div class="lf-actions"><button class="button button-outline" id="lfBrowse" type="button">Browse protocols</button><button class="button button-outline" id="lfLocal" type="button">Inspect a local file</button></div>
 <div id="lfCatalogue" hidden><label>Filter repository folders<input id="lfFilter" type="search" placeholder="Search by protocol name or slug"></label><p id="lfCount" role="status"></p><div id="lfResults" class="lf-results"></div></div>
 <p id="lfLibraryStatus" role="status" aria-live="polite"></p><div id="lfFiles" class="lf-actions" hidden><label>Choose a Python file<select id="lfFile"></select></label><button class="button button-outline" id="lfLoadFile" type="button">Load selected file</button></div>
 <div id="lfSource" hidden><h4 id="lfSourceTitle"></h4><p id="lfCompatibility"></p><details id="lfNotes" hidden>
@@ -100,20 +121,22 @@
 
     <section class="panel instrument-gallery-panel" id="instrumentGalleryPanel" aria-labelledby="instrumentGalleryTitle">
       <div class="panel-header instrument-gallery-head">
-        <div><span class="panel-kicker">01 · HARDWARE CONFIGURATOR</span><h2 id="instrumentGalleryTitle">Instrument &amp; module gallery</h2><p>Mount pipettes; place labware, tip racks, and compatible modules in deck slots. Move a placed item to reposition it, or drop it in the recycle bin to remove it from this layout.</p></div>
+        <div><div class="lf-step-heading"><span class="lf-step-number">STEP 1</span><h2 id="instrumentGalleryTitle">Hardware Configurator</h2></div><p>Set up the pipettes, containers and modules for your experiment.</p></div>
         <div class="instrument-gallery-actions"><button type="button" class="button button-outline button-small" id="resetInstrumentLayout" title="Clear mounted pipettes and modules; placed labware is managed separately below">Clear mounts &amp; modules</button></div>
       </div>
-      <div class="instrument-gallery-note"><strong>Canonical hardware state:</strong> The live protocol is derived from the instruments, modules, plates and tip racks placed here. Changes refresh Section 2 and Section 3 immediately. Standard modules expose supported action blocks; custom devices use explicit manual handoffs and never masquerade as supported API modules. <strong>Two different placement rules:</strong> pipettes attach to the left/right gantry mounts; modules occupy deck slots. They are not interchangeable. This is a layout designer, not a calibration tool, and it does not certify collisions or module/labware combinations.</div>
+
+<details class="lf-section-guide"><summary>How to set up the hardware</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h38M14 5v15m20-15v15M11 20h6l-3 7zm20 0h6l-3 7z"/><rect x="5" y="32" width="38" height="11" rx="2"/><path d="M18 32v11m12-11v11"/></svg><div><strong>Choose a pipette</strong><p>A pipette draws up and dispenses liquid. Drag the correct model to the left or right mount, or use Quick place.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="38" height="40" rx="3"/><path d="M5 17h38M5 30h38M18 4v40M31 4v40"/><rect x="19" y="18" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></svg><div><strong>Add containers and tips</strong><p>Choose labware (plates, reservoirs or tube racks), its purpose and a numbered deck slot. Select Place labware. Add a matching tip rack.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="m15 17 4 4 8-8M15 31l4 4 8-8M30 19h4m-4 14h4"/></svg><div><strong>Match the lab setup</strong><p>Place any required modules. Check the actual pipettes, slots, tips and accessories with your in-person lab partner.</p></div></li></ol><p class="lf-guide-note">To move an item, drag it to another compatible position. Use the recycle bin or the item’s remove control to take it off the deck. Custom devices may require manual actions.</p></details>
+<div class="instrument-gallery-note">In Build mode, changes here update the deck and protocol. Pipettes attach to mounts; other equipment goes on deck slots.</div>
 
       <section class="hardware-labware" id="hardwareLabwareSection" aria-labelledby="hardwareLabwareTitle">
-        <div class="deck-section-heading"><div><span class="panel-kicker">LABWARE / TIP RACKS · SINGLE SOURCE OF TRUTH</span><h3 id="hardwareLabwareTitle">Place labware and tip racks on the deck</h3></div><span class="mini-note">Placed here → map → blocks → Python</span></div>
-        <p class="hardware-labware-help">You can also mount labware directly onto a supported placed module; the generated Python calls <code>module.load_labware()</code>. Confirm physical fit and adapter requirements in the official docs. Add supported plates and tip racks (up to the 11 available slots). These are actual hardware definitions used in generated code, not independent composer settings. Choose a free deck slot or drag a placed card to another slot in the configurator grid.</p>
+        <div class="deck-section-heading"><div><span class="panel-kicker">LABWARE AND TIP RACKS</span><h3 id="hardwareLabwareTitle">Place labware and tip racks on the deck</h3></div><span class="mini-note">Updates the deck and protocol</span></div>
+        <p class="hardware-labware-help">Choose a container, its purpose and its slot. Source holds the liquid to transfer; destination receives it. Labware can also be placed on supported modules when physically compatible.</p>
         <div class="hardware-add-row"><label>Labware <select id="hwLabwareType"></select></label><label>Purpose <select id="hwLabwareRole"><option value="source">Source</option><option value="destination">Destination</option><option value="labware">Other labware</option><option value="tips">Tip rack</option></select></label><label>Slot <select id="hwLabwareSlot"></select></label><button class="button button-primary button-small" type="button" id="hwAddLabware">+ Place labware</button></div>
-        <label class="flow-field" style="margin:12px 0;max-width:620px">Import official Opentrons labware definition JSON (plates, reservoirs, tube racks or tips) <input type="file" id="hwOfficialDefinition" accept=".json,application/json"><small>Regular well grids only; uses the supplied official dimensions without guessing. Verify custom labware in Opentrons App.</small></label><div class="hardware-labware-cards" id="hwPlacedLabware" aria-live="polite"></div><div class="hardware-labware-feedback" id="hwLabwareFeedback" role="status"></div>
+        <label class="flow-field" style="margin:12px 0;max-width:620px">Import official Opentrons labware definition JSON (plates, reservoirs, tube racks or tips) <input type="file" id="hwOfficialDefinition" accept=".json,application/json"><small>Use a supported Opentrons labware JSON. Check the exact definition and fit in the Opentrons App.</small></label><div class="hardware-labware-cards" id="hwPlacedLabware" aria-live="polite"></div><div class="hardware-labware-feedback" id="hwLabwareFeedback" role="status"></div>
       </section>
       <div class="instrument-gallery-layout">
         <aside class="instrument-palette" aria-label="Instrument catalogue">
-          <div class="instrument-palette-head"><h3>Instrument plenum</h3><span id="catalogCount" class="tag">Loading catalogue…</span></div>
+          <div class="instrument-palette-head"><h3>Instrument catalogue</h3><span id="catalogCount" class="tag">Loading catalogue…</span></div>
           <div class="instrument-filter-row" role="group" aria-label="Filter catalogue">
             <button type="button" class="active" data-instrument-filter="all">All</button>
             <button type="button" data-instrument-filter="pipette">Pipettes</button>
@@ -121,13 +144,13 @@
           </div>
           <label class="instrument-search-label" for="instrumentSearch">Search catalogue</label><input id="instrumentSearch" type="search" placeholder="e.g. P300, temperature, thermocycler" autocomplete="off">
           <div id="instrumentCatalogue" class="instrument-catalogue" aria-live="polite"><p class="catalog-loading">Loading official catalogue…</p></div>
-          <details class="custom-device-maker"><summary>＋ Register a third-party / custom deck device</summary>
+          <details class="custom-device-maker"><summary>+ Register a device for manual actions</summary>
             <p>Custom devices are visual deck occupants and operator handoff targets. They are <strong>not</strong> recognized Opentrons USB modules. No unsupported <code>load_module()</code> call is emitted.</p>
             <label>Device name<input id="customDeviceName" maxlength="65" placeholder="e.g. external magnetic stirrer"></label>
             <label>Allowed deck slots<input id="customDeviceSlots" value="1,2,3,4,5,6,7,8,9,10,11" placeholder="e.g. 1,4,7"></label>
             <label>Device function / integration notes<textarea id="customDevicePurpose" rows="2" placeholder="Manual trigger, external controller, power-off / clearance checks"></textarea></label>
             <label>Named operator actions (one per line, up to 8)<textarea id="customDeviceActions" rows="3" placeholder="Start external shaker\nStop and verify rotation\nConfirm safe position"></textarea></label>
-            <p>Each named action becomes a selectable composer block. It inserts an explicit operator pause, not an unsupported robot-driver command.</p>
+            <p>Each named action adds a block that pauses the robot for an operator. It does not control the device automatically.</p>
             <div class="custom-registry-actions"><button type="button" id="registerCustomDevice" class="button button-outline button-small">Register in catalogue</button><button type="button" id="exportCustomDevices" class="button button-outline button-small">Export devices JSON</button><label class="button button-outline button-small">Import JSON <input type="file" id="importCustomDevices" accept=".json,application/json" hidden></label></div>
           </details>
           <p class="instrument-source-note">Local JSON catalogue based on official docs. <a href="https://docs.opentrons.com/python-api/pipettes/loading/" target="_blank" rel="noreferrer">Pipette API ↗</a> · <a href="https://docs.opentrons.com/python-api/modules/setup/" target="_blank" rel="noreferrer">Module API ↗</a> · <a href="https://docs.opentrons.com/python-api/deck-slots/" target="_blank" rel="noreferrer">Deck slots ↗</a>. Check API version and the exact hardware generation before physical use.</p>
@@ -167,7 +190,7 @@
             <div class="instrument-export-head"><div><h3>Generated hardware setup</h3><p>Mounted pipettes, placed labware/tip racks and modules from this section. The composer generates the action sequence below.</p></div><div class="instrument-export-buttons"><button id="copyInstrumentSetup" class="button button-outline button-small" type="button">Copy Python</button><button id="downloadInstrumentSetup" class="button button-primary button-small" type="button">Download .py</button><button id="downloadInstrumentLayout" class="button button-outline button-small" type="button">Download JSON</button></div></div>
             <textarea id="instrumentSetupCode" class="code-area instrument-setup-code" readonly spellcheck="false" aria-label="Generated Python instrument and module setup"></textarea>
           </div>
-          <div class="instrument-gallery-footnote"><strong>Placement caveat:</strong> allowed-slot lists are based on Opentrons OT-2 documentation where explicitly stated. The gallery validates catalogue-level slot occupancy, duplicate module families and basic Heater-Shaker adjacency; it does not model every module/labware height, cable orientation, calibration offset or collision constraint. Use the official Opentrons analyser/simulator before running a protocol.</div>
+          <div class="instrument-gallery-footnote">Check physical fit, module restrictions and calibration before running. The placement checker cannot detect every collision.</div>
         </div>
       </div>
     </section>
@@ -175,8 +198,10 @@
 
     <div class="workbench-layout">
       <section class="panel sim-panel" aria-label="Deck and coordinate visualisation">
-        <div class="panel-header"><div><span class="panel-kicker">02 · OT-2 DECK MAP · HARDWARE-LINKED PREVIEW</span><h2 id="visualTitle">OT-2 deck map</h2><p id="visualSubtitle">Live planned hardware configuration and requested block targets · not robot telemetry</p></div><div class="view-switch" role="group" aria-label="Visualisation view"><button class="active" data-view="2d">2D deck</button><button data-view="3d">Isometric</button><button data-view="cad">CAD model</button></div></div>
-        <div class="protocol-overview" id="protocolOverview" data-state="empty" aria-live="polite">
+        <div class="panel-header"><div><div class="lf-step-heading"><span class="lf-step-number">STEP 2</span><h2 id="visualTitle">OT-2 Deck Map</h2></div><p id="visualSubtitle">Preview your planned layout and selected action.</p></div><div class="view-switch" role="group" aria-label="Visualisation view"><button class="active" data-view="2d">2D deck</button><button data-view="3d">Isometric</button><button data-view="cad">CAD model</button></div></div>
+
+<details class="lf-section-guide"><summary>How to read the deck map</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="38" height="40" rx="3"/><path d="M5 17h38M5 30h38M18 4v40M31 4v40"/><rect x="19" y="18" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></svg><div><strong>Check the layout</strong><p>The map reflects your setup above. Choose 2D for a view from above, Isometric for an angled view, or CAD for the reference model.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h13v3h10V4h13v11H29v3H19v-3H6zM6 20h13v3h10v-3h13v11H29v3H19v-3H6zM6 36h36v8H6z"/></svg><div><strong>Follow the actions</strong><p>Once you add blocks or analyse Python, use the arrows or slider to select an action and highlight its known target.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M12 16v8m6-8v5m6-5v8m6-8v5m6-5v8"/></svg><div><strong>Understand the position</strong><p>X, Y and Z describe the requested tip position in millimetres, where available.</p></div></li></ol><p class="lf-guide-note">The map is a planning view, not a live robot feed or a collision check. CAD is a reference model, not a calibrated motion simulation.</p></details>
+<div class="protocol-overview" id="protocolOverview" data-state="empty" aria-live="polite">
           <div class="protocol-overview-head">
             <div>
               <span class="panel-kicker">ACTIVE PROTOCOL / VIEWER STATE</span>
@@ -216,7 +241,7 @@
         </div>
         <div class="timeline-controls"><button id="prevStep" class="icon-button" type="button" aria-label="Previous event">←</button><div class="range-wrap"><div class="range-head"><strong id="stepCounter">EVENT 0 / 0</strong><span id="stepLabel">No events</span></div><input id="stepSlider" type="range" min="0" max="0" value="0" step="1" aria-label="Choose protocol event"></div><button id="nextStep" class="icon-button" type="button" aria-label="Next event">→</button></div>
         <div id="stepChips" class="step-list"></div>
-        <div class="model-note" id="modelNote">The highlighted points are requested tip endpoints, not carriage positions. Dashed lines connect target events only; this view does not calculate a safe transit trajectory. Actual robot-space positions depend on official deck geometry plus current deck, pipette, tip-length and labware calibration.</div>
+        <div class="model-note" id="modelNote">Highlighted points are requested tip targets. Connecting lines are not safe motion paths. Real positions depend on the robot and its calibration.</div>
       </section>
     </div>
 
@@ -225,12 +250,16 @@
 
 
     <section class="panel visual-flow-panel" id="visualFlowPanel" aria-labelledby="flowTitle">
-      <div class="panel-header"><div><span class="panel-kicker">03 · PROTOCOL COMPOSER · VISUAL BLOCKS</span><h2 id="flowTitle">Snap together your robot's actions</h2><p>Choose a block from the palette. Every block reads the mounted pipettes and placed labware above. Click a block to edit; drag blocks to reorder.</p></div><span class="tag">LIVE PYTHON + DECK</span></div>
-      <div class="flow-topbar"><label>Protocol name <input id="flowName" value="LifeFabs OT-2 visual workflow" maxlength="80"></label><label>API version <select id="flowApi"><option value="2.15">2.15</option><option value="2.20">2.20</option><option value="2.28">2.28</option></select></label><button type="button" id="flowExample" class="button button-outline button-small">Load transfer example</button><button type="button" id="flowClear" class="button button-outline button-small">Clear blocks</button><button type="button" id="flowSave" class="button button-outline button-small">Save workflow</button><label class="flow-import button button-outline button-small">Open JSON<input id="flowLoad" type="file" accept=".json,application/json" hidden></label></div>
-      <p class="flow-help" style="padding:0 16px"><b>OT-2 transfer methods:</b> Use the Transfer block for explicit tip and positioning control, or Distribute / Consolidate blocks for cherry-picked multiwell targets. Official verified liquid classes are <b>Flex only</b>, not available on OT-2; this composer does not generate those commands.</p><div class="flow-workspace">
+      <div class="panel-header"><div><div class="lf-step-heading"><span class="lf-step-number">STEP 3</span><h2 id="flowTitle">Protocol Composer</h2></div><p>Build your sequence of liquid-handling actions with blocks.</p></div><span class="tag">LIVE PYTHON + DECK</span></div>
+
+<details class="lf-section-guide"><summary>How to build an action sequence</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h13v3h10V4h13v11H29v3H19v-3H6zM6 20h13v3h10v-3h13v11H29v3H19v-3H6zM6 36h36v8H6z"/></svg><div><strong>Add an action</strong><p>Click a block in the toolbox or drag it to the canvas. Start with a full transfer cycle if you are new to pipetting.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M12 16v8m6-8v5m6-5v8m6-8v5m6-5v8"/></svg><div><strong>Set the details</strong><p>Select a block, then choose its pipette, well and volume (microlitres, µL) in Block parameters. Only placed hardware is available in Build mode.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="m15 17 4 4 8-8M15 31l4 4 8-8M30 19h4m-4 14h4"/></svg><div><strong>Check the order</strong><p>Actions run from top to bottom. Drag to reorder, review warnings, and check the generated Python below.</p></div></li></ol><p class="lf-guide-note">A basic transfer is <strong>pick up tip → aspirate (draw up liquid) → dispense (release liquid) → drop tip</strong>. In Inspect mode, mapped actions are for review; switch to Build to edit your own design.</p></details>
+<div class="flow-topbar"><label>Protocol name <input id="flowName" value="LifeFabs OT-2 visual workflow" maxlength="80"></label><label>API version <select id="flowApi"><option value="2.15">2.15</option><option value="2.20">2.20</option><option value="2.28">2.28</option></select></label><button type="button" id="flowExample" class="button button-outline button-small">Load transfer example</button><button type="button" id="flowClear" class="button button-outline button-small">Clear blocks</button><button type="button" id="flowSave" class="button button-outline button-small">Save workflow</button><label class="flow-import button button-outline button-small">Open JSON<input id="flowLoad" type="file" accept=".json,application/json" hidden></label></div>
+      <details class="lf-section-guide lf-compact-guide"><summary>Which transfer block should I use?</summary><p>Transfer moves liquid between two wells. Distribute sends liquid from one source to several wells; Consolidate collects liquid from several wells into one. OT-2 does not support Flex liquid-class commands.</p></details><div class="flow-workspace">
         <aside class="flow-palette" aria-label="Protocol block palette"><h3>Block toolbox</h3><p>Click to append or drag into the canvas.</p><div id="flowPalette"></div></aside>
         <div class="flow-canvas-wrap"><div class="flow-canvas-head"><div><h3>Protocol canvas</h3><small id="flowCount">0 blocks</small></div><button type="button" class="button button-outline button-small" id="flowAddCycle">+ Full transfer cycle</button></div><div id="flowCanvas" class="flow-canvas" role="list" aria-label="Connected protocol action blocks"><div class="flow-start">▶ START · OT-2</div><div id="flowBlocks" class="flow-blocks"></div><div class="flow-end">■ END</div></div><div id="flowStatus" class="flow-status" role="status" aria-live="polite"></div></div>
-        <aside class="flow-inspector" aria-label="Selected block parameters"><div class="flow-inspector-header"><span class="panel-kicker">BLOCK PARAMETERS</span><h3 id="flowInspectorTitle">Select a block</h3><p id="flowInspectorSubtitle">The selected block's parameters appear here, not in a separate protocol form.</p></div><div id="flowInspector"></div><div class="flow-help"><strong>Reference positions</strong><p><b>Bottom + Z</b> is measured upward from the defined well floor; <b>Top + Z</b> is relative to the rim (negative is below); <b>Center</b> is the geometric center. The position is the requested tip target, not a calibrated carriage coordinate.</p><p>Tip pickup chooses a real rack and well/column. Blocks automatically validate that a tip is attached before moving liquid.</p></div></aside>
+        <aside class="flow-inspector" aria-label="Selected block parameters"><div class="flow-inspector-header"><span class="panel-kicker">BLOCK PARAMETERS</span><h3 id="flowInspectorTitle">Select a block</h3><p id="flowInspectorSubtitle">The selected block's parameters appear here, not in a separate protocol form.</p></div><div id="flowInspector"></div><details class="flow-help lf-section-guide lf-compact-guide"><summary>Where should the tip go?</summary>
+      <svg class="lf-well-guide" viewBox="0 0 230 130" role="img" aria-label="Well cross-section: top at rim, centre halfway down, bottom above floor"><path d="M25 18v96h90V18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 56h88v57H26z" fill="var(--teal)" opacity=".14"/><path d="M70 5v100" stroke="currentColor" stroke-dasharray="3 4" opacity=".55"/><g fill="var(--teal)"><circle cx="70" cy="18" r="4"/><circle cx="70" cy="66" r="4"/><circle cx="70" cy="103" r="4"/></g><g stroke="currentColor" opacity=".65"><path d="M75 18h53M75 66h53M75 103h53"/></g><g fill="currentColor" font-size="11" font-family="sans-serif"><text x="134" y="22">Top (rim)</text><text x="134" y="70">Centre</text><text x="134" y="107">Bottom + Z</text></g></svg>
+      <p>Bottom + Z measures height above the well floor; Top + Z measures from the rim (a negative value is below it). Centre is the middle of the well. Check the liquid level and physical tip clearance.</p></details></aside>
       </div>
       <div class="flow-status-footer"><div id="flowHardwareSummary" aria-live="polite">Waiting for configured hardware…</div><div id="flowValidation" role="alert" aria-live="polite"></div></div>
     </section>
@@ -273,7 +302,7 @@
               <div class="form-grid">
                 <div class="field"><label for="volume">Volume per transfer</label><div class="input-inline"><input id="volume" type="number" min="1" max="1000" step="1" value="50" required><span class="input-unit">µL</span></div></div>
                 <div class="field"><label for="transferCount">Number of transfers / columns</label><input id="transferCount" type="number" min="1" max="96" step="1" value="4" required><small id="transferCountHelp">Separate tip per transfer.</small></div>
-                
+
               </div>
             </div>
             <div class="form-section" id="sequenceSection" hidden>
@@ -308,20 +337,23 @@
 
     </div>
 
-</div>    <div class="lower-grid">
+</div>    <div class="lf-review-heading"><div class="lf-step-heading"><span class="lf-step-number">STEP 4</span><h2>Review &amp; export</h2></div><p>Check your planned actions before using them in the lab.</p>
+<details class="lf-section-guide"><summary>How to check and download a protocol</summary><ol class="lf-guide-steps"><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h18l8 8v32H11zM29 4v8h8M17 21l-4 4 4 4m14-8 4 4-4 4m-4-10-6 14"/></svg><div><strong>Review the Python</strong><p>Build mode generates Python for you. In Inspect Python, upload or paste a file and select Analyse code.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="4" width="30" height="40" rx="3"/><path d="m15 17 4 4 8-8M15 31l4 4 8-8M30 19h4m-4 14h4"/></svg><div><strong>Read the checks</strong><p>Resolve errors and investigate warnings. A partial preview may leave out unsupported actions or hardware.</p></div></li><li><svg class="lf-guide-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h38M14 5v15m20-15v15M11 20h6l-3 7zm20 0h6l-3 7z"/><rect x="5" y="32" width="38" height="11" rx="2"/><path d="M18 32v11m12-11v11"/></svg><div><strong>Prepare for the lab</strong><p>Download the .py file. Check its API version matches your robot software, analyse it in the Opentrons App, and perform a supervised dry run.</p></div></li></ol><p class="lf-guide-note">If a run failed, the recovery tool can export a new candidate from supported, complete action groups. It cannot know which physical steps actually finished.</p></details>
+</div>
+    <div class="lower-grid">
       <section class="panel code-panel">
-        <div class="panel-header"><div><span class="panel-kicker">SOURCE CODE</span><h2 id="codeTitle">Generated OT-2 Python protocol</h2><p>Edit the example or download the generated file.</p></div><div class="code-toolbar"><button id="copyCode" class="button button-outline" type="button">Copy</button><button id="downloadCode" class="button button-primary" type="button">Download .py</button></div></div>
-        <div id="inspectIntake" class="source-intake"><div class="source-intake-row"><label for="pythonFile"><strong>Upload Python</strong></label><input id="pythonFile" type="file" accept=".py,.txt,text/plain"><button id="loadExample" class="button button-outline button-small" type="button">Load sample</button></div><p>Python → visual viewer: click Analyse code after uploading or pasting a script. The static checker recognises common explicit OT-2 load, pick-up, aspirate, dispense, drop-tip and simple transfer statements. It does not execute Python or the Opentrons API.</p></div>
+        <div class="panel-header"><div><span class="panel-kicker">SOURCE CODE</span><h2 id="codeTitle">Generated OT-2 Python protocol</h2><p>View, copy or download the Python protocol.</p></div><div class="code-toolbar"><button id="copyCode" class="button button-outline" type="button">Copy</button><button id="downloadCode" class="button button-primary" type="button">Download .py</button></div></div>
+        <div id="inspectIntake" class="source-intake"><div class="source-intake-row"><label for="pythonFile"><strong>Upload Python</strong></label><input id="pythonFile" type="file" accept=".py,.txt,text/plain"><button id="loadExample" class="button button-outline button-small" type="button">Load sample</button></div><p>Upload or paste a Python protocol, then select Analyse code. Supported actions appear in the deck map and composer. The inspector does not run the script.</p></div>
         <textarea id="codeEditor" class="code-area" spellcheck="false" aria-label="Opentrons Python protocol editor" autocapitalize="off" autocomplete="off"></textarea>
         <details class="source-intake" id="lfRecovery">
           <summary><strong>Crop execution / prepare a recovery run</strong></summary>
-          <p>Check the current Python, then select between complete, tip-free groups. Hardware setup and code outside <code>run()</code> are copied unchanged. This creates a new run; it does not resume a paused robot.</p>
+          <p>Find supported restart boundaries, then choose the actions to keep using the sliders. The original Python stays unchanged. A recovery file starts a new run; verify the unfinished samples, tips and setup before use.</p>
           <button class="button button-outline button-small" type="button" id="lfRecoveryScan">Find recovery boundaries</button>
           <div id="lfRecoveryControls" hidden>
             <p><label for="lfRecoveryStart">Start of execution</label> · <output id="lfRecoveryFrom" for="lfRecoveryStart"></output><br><input type="range" id="lfRecoveryStart" min="0" step="1"></p>
             <p><label for="lfRecoveryEnd">End of execution</label> · <output id="lfRecoveryTo" for="lfRecoveryEnd"></output><br><input type="range" id="lfRecoveryEnd" min="0" step="1"></p>
-            <p><label><input type="checkbox" id="lfRecoveryConfirm"> I checked the actual deck and wells, resolved any partly completed transfers, removed any attached tips, and verified the selected tip positions are unused.</label></p>
-            <button class="button button-outline button-small" type="button" id="lfRecoveryDownload" disabled>Download recovery Python</button>
+            <p><label><input type="checkbox" id="lfRecoveryConfirm"> I verified the physical deck and sample contents, resolved partial transfers, removed attached tips, and replenished or independently verified all tips required by this new run. I understand that generated Python still requires official Opentrons analysis and a controlled dry run.</label></p>
+            <button class="button button-outline button-small" type="button" id="lfRecoveryDownload" disabled>Download recovery candidate (.py)</button>
           </div>
           <p role="status" id="lfRecoveryStatus"></p>
         </details>
@@ -329,12 +361,12 @@
       </section>
 
       <section class="panel analysis-panel">
-        <div class="panel-header"><div><span class="panel-kicker">STATIC INSPECTION</span><h2>Protocol checks</h2><p>Python-to-deck interpretation of supported literal commands. Press Analyse code to show the script’s loaded labware, well targets and event trace. Unsupported commands are flagged; use the official simulator for execution checks.</p></div><button id="analyzeCode" class="button button-primary button-small" type="button">Analyse code</button></div>
+        <div class="panel-header"><div><span class="panel-kicker">STATIC INSPECTION</span><h2>Protocol checks</h2><p>Analyse code to see supported hardware and actions. Review warnings before downloading or running a protocol.</p></div><button id="analyzeCode" class="button button-primary button-small" type="button">Analyse code</button></div>
         <div class="analysis-body">
           <div class="analysis-summary"><div id="analysisStatus" class="analysis-status">✓</div><div><h3 id="analysisTitle">Ready to inspect</h3><p id="analysisSubtitle">Generate a protocol or upload a Python file.</p></div></div>
           <ul id="diagnosticList" class="diagnostic-list"><li><span class="diag-icon">i</span><span>Static inspection checks obvious consistency issues and recognises a limited command subset. It is not a Python interpreter or the official Opentrons protocol analyser.</span></li></ul>
           <div class="form-actions"><button id="showChecks" class="button button-outline button-small" type="button">What this checker covers</button><a class="button button-outline button-small" href="https://docs.opentrons.com/" target="_blank" rel="noreferrer">Official docs ↗</a></div>
-          <div id="checksExplainer" class="form-hint hidden"><strong>Recognised:</strong> OT-2 robot requirements, literal <span class="inline-code">load_labware</span> calls, a common <span class="inline-code">load_instrument</span> call, literal well references in pick-up/aspirate/dispense/drop-tip and one-source/one-destination <span class="inline-code">transfer</span> calls. <strong>Not executed:</strong> loops, imported helpers, custom functions, runtime state, complex offsets, modules, liquid classes, air gaps, tip overlap calculations, collision checking, and the complete Opentrons Python API. Unsupported code is flagged rather than silently treated as validated.</div>
+          <div id="checksExplainer" class="form-hint hidden"><strong>Static inspection:</strong> maps supported hardware loads, well targets and actions, including some resolvable loops. Unsupported expressions or unknown values may leave the preview incomplete. It does not execute Python or verify physical movement. Use official Opentrons analysis for execution checks.</div>
           <section class="official-sim-box" aria-labelledby="officialSimTitle">
             <div class="official-sim-head"><div><h3 id="officialSimTitle">Official Opentrons API simulation</h3><p>Run the current Python file through the Opentrons simulator in an isolated local container.</p></div><span class="tag">Optional service</span></div>
             <div class="official-sim-controls"><div><label for="simServiceUrl">Local simulation service</label><input id="simServiceUrl" type="url" value="http://127.0.0.1:8010" spellcheck="false" autocomplete="url"></div><button class="button button-outline button-small" id="probeSimService" type="button">Check connection</button></div>
@@ -347,18 +379,22 @@
       </section>
     </div>
 
-    <section class="coordinate-explainer">
+    <details class="lf-section-guide lf-coordinate-details"><summary>More detail: how target coordinates are calculated</summary><section class="coordinate-explainer">
       <div><h3>How a target coordinate is derived</h3><p>For a well reference such as <span class="inline-code">plate["A1"].bottom(z=1)</span>, the visualiser takes the well centre-bottom coordinates in the selected labware definition and adds the well-relative z adjustment. The builder also supports <span class="inline-code">.center()</span> and <span class="inline-code">.top()</span>. It then adds the labware's slot-relative placement in the visualiser's deck frame.</p><div class="equation">P<sub>target</sub> = P<sub>slot</sub> + P<sub>well</sub> + ΔP</div><p>For the three standard operations, Δz is the explicit <span class="inline-code">z</span> argument for <span class="inline-code">bottom(z=...)</span>; <span class="inline-code">top()</span> adds the defined well depth. This prototype currently models a limited subset of location expressions.</p></div>
       <div><h3>What makes robot-space accuracy possible?</h3><p>OT-2 deck coordinates use millimetres, with X to the right, Y toward the back and Z upward. The API resolves labware, pipette/tip geometry and robot calibration to turn a well target into movement. The page can compute well-relative points exactly for bundled definitions, but real deck-space targets still require an exact deck definition and the robot's current calibration/offsets.</p><p style="margin-top:9px"><a class="reference-link" href="https://docs.opentrons.com/python-api/robot-position/" target="_blank" rel="noreferrer">Position API ↗</a> · <a class="reference-link" href="https://docs.opentrons.com/ot-2/calibration/robot-calibration/" target="_blank" rel="noreferrer">Robot calibration ↗</a> · <a class="reference-link" href="https://docs.opentrons.com/ot-2/calibration/labware-offsets/" target="_blank" rel="noreferrer">Labware offsets ↗</a></p></div>
     </section>
 
-    <div class="warning-box" style="margin:22px 0 0"><strong>Execution safety gate</strong><p>This is an educational protocol builder and visualiser, not a robot controller. Inspect the generated Python, validate the labware definitions and pipette/tips on the actual OT-2, run official protocol analysis/simulation for the intended software version, confirm current robot calibration, and dry-run safely before using expensive samples or reagents. Never rely on a browser visualization alone to rule out collisions.</p></div>
+    </details>
+    <div class="warning-box" style="margin:22px 0 0"><strong>Before running on a real OT-2</strong><p>Analyse the protocol in the official Opentrons App, confirm labware, pipettes, tips and calibration, and perform a supervised dry run. The browser preview cannot rule out collisions.</p></div>
   </main>
 
-  <footer class="site-footer workbench-footer"><div class="footer-brand"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><strong>Lifefabs LabFlow</strong></div><p>Prototype built from the supplied OT-2 Quick Start Guide, STL model and selected Opentrons repository excerpts.</p><div class="footer-links"><a href="assets/ot2-quick-start-guide.pdf" target="_blank">Quick Start PDF ↗</a><a href="https://github.com/Opentrons/opentrons" target="_blank" rel="noreferrer">Opentrons source ↗</a><a href="index.html">Home ↗</a></div></footer>
+  <footer class="site-footer workbench-footer"><div class="footer-brand"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><strong>Lifefabs LabFlow</strong></div><p>Educational protocol design and visualisation for Lifefabs HTGAA labs.</p><div class="footer-links"><a href="assets/ot2-quick-start-guide.pdf" target="_blank">Quick Start PDF ↗</a><a href="https://github.com/Opentrons/opentrons" target="_blank" rel="noreferrer">Opentrons source ↗</a><a href="index.html">Home ↗</a></div></footer>
   <script src="js/instrument-gallery.js" defer></script>
   <script src="js/visual-composer-v4.js" defer></script>
 <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.umd.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.4.2/dist/purify.min.js"></script>
+<!-- labflow-designer-polish-v1 -->
+<script src="js/labflow-python-tokens.js" defer></script>
+<script src="js/labflow-designer-polish.js" defer></script>
 </body>
 </html>

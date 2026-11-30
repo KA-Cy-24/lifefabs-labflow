@@ -1,0 +1,147 @@
+/* Presentation only: load last on ot2.html. Use the existing theme tokens and
+   typography. Keep functional cards (deck slots, block canvas, form fields,
+   diagnostics) intact; remove only outer shells. */
+.lf-designer-page .workbench-hero {
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,76px);align-items:start;
+  max-width:1800px;margin:0 auto;padding-top:clamp(28px,4vw,54px);padding-bottom:30px;
+}
+.lf-designer-page .workbench-hero h1 {font-size:clamp(29px,3.8vw,46px);line-height:1.13;margin-bottom:16px;}
+.lf-designer-page .workbench-hero .lf-designer-intro p {font:400 16px/1.65 var(--sans);max-width:70ch;color:var(--ink-2);}
+.lf-designer-page .workbench-hero .lf-designer-intro .lf-intro-note {font-size:13px;color:var(--muted);margin-top:12px;}
+.lf-designer-page .lf-tool-overview {border-left:1px solid var(--line);padding-left:clamp(18px,3vw,34px);min-width:0;}
+.lf-designer-page .lf-tool-overview h2 {font:700 18px/1.3 var(--display);margin:0 0 12px;}
+.lf-designer-page .lf-tool-overview ol {list-style:none;padding:0;margin:0;counter-reset:tools;display:grid;gap:12px;}
+.lf-designer-page .lf-tool-overview li {counter-increment:tools;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;align-items:baseline;line-height:1.4;}
+.lf-designer-page .lf-tool-overview li::before {content:counter(tools) ".";grid-row:span 2;color:var(--teal);font:600 14px var(--mono);}
+.lf-designer-page .lf-tool-overview li strong {font-size:15px;}
+.lf-designer-page .lf-tool-overview li span {grid-column:2;font-size:14px;color:var(--muted);}
+/* tool-guide.js inserts wrappers and (i) buttons on the first two tabs. Hide
+   these buttons from layout and accessibility tree without changing shared JS. */
+.lf-designer-page .workbench-tabs .info-i {display:none!important;}
+.lf-designer-page .workbench-tabs .tool-help-wrap {display:contents;}
+.lf-designer-page .workbench-tabs {flex-wrap:wrap;gap:6px;max-width:1800px;margin:0 auto;}
+.lf-designer-page .workbench-tabs button {font:650 15px/1.35 var(--sans);padding:12px 16px;border-radius:6px 6px 0 0;}
+.lf-designer-page .workbench-tabs button.active {border-bottom-color:var(--teal);}
+/* The guide sits outside .lab-main, so give its full-width wrapper an
+   explicit themed surface instead of exposing the site's outer background. */
+.lf-designer-page .lf-quick-guide {
+  width:100%;max-width:none;margin:0 auto;
+  padding:10px clamp(18px,4vw,56px) 0;
+  background:var(--card);color:var(--ink);
+}
+.lf-designer-page .lf-quick-guide > .lf-section-guide {
+  max-width:1688px;margin-inline:auto;
+  background:transparent;color:var(--ink);
+}
+.lf-designer-page .lf-quick-guide .lf-guide-steps strong {color:var(--ink);}
+
+.lf-designer-page .lab-main {padding-top:12px;}
+/* Explicit outer sections only. Preserve hidden state, display mode, geometry,
+   action IDs, and nested components. No :has() override of existing tab rules. */
+.lf-designer-page .lab-main > #instrumentGalleryPanel,
+.lf-designer-page .lab-main > #visualFlowPanel,
+.lf-designer-page .lab-main > .lf-panel,
+.lf-designer-page .workbench-layout > .sim-panel {
+  background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;
+}
+.lf-designer-page :is(#instrumentGalleryPanel,#visualFlowPanel,.lf-panel,.sim-panel) > .panel-header {background:transparent;border:0;padding:16px 0 10px;align-items:center;flex-wrap:wrap;}
+.lf-designer-page .lab-main > .workbench-layout {grid-template-columns:minmax(0,1fr);margin-top:30px;padding-top:12px;border-top:1px solid var(--line);}
+.lf-designer-page .lab-main > #visualFlowPanel {margin-top:30px;padding-top:12px;border-top:1px solid var(--line);}
+.lf-designer-page .lf-review-heading {margin-top:30px;padding-top:22px;border-top:1px solid var(--line);}
+.lf-designer-page .lf-review-heading > p {font-size:14px;color:var(--muted);margin:6px 0 8px;}
+.lf-designer-page .lf-step-heading {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 13px;}
+.lf-designer-page .lf-step-number {font:700 13px/1.4 var(--mono);color:var(--teal);white-space:nowrap;}
+.lf-designer-page .lf-step-heading h2 {font:700 clamp(20px,2.1vw,27px)/1.2 var(--display);margin:0;}
+.lf-designer-page .panel-header h2 {font-size:clamp(19px,2vw,25px);}
+.lf-designer-page .panel-header p {font-size:15px;line-height:1.5;margin:6px 0 0;max-width:80ch;}
+.lf-designer-page #hardwareLabwareSection {background:transparent;box-shadow:none;border:0;border-radius:0;margin:0 0 20px;padding:12px 0;}
+.lf-designer-page .instrument-gallery-note {background:transparent;border:0;border-radius:0;margin:8px 0 14px;padding:0;color:var(--muted);font-size:14px;}
+.lf-designer-page .instrument-gallery-footnote {font-size:13px;line-height:1.55;}
+.lf-designer-page .lf-panel .lf-body {padding:8px 0 20px;}
+.lf-designer-page .lf-panel > .panel-header h2 {font-size:clamp(23px,2.5vw,29px);}
+.lf-designer-page .flow-workspace {padding:12px 0 16px;}
+.lf-designer-page .lower-grid {margin-top:10px;gap:24px;}
+.lf-designer-page .code-area {border-radius:8px;}
+/* Native, collapsed guides: no layout blocks until explicitly opened. */
+.lf-designer-page .lf-section-guide {font:400 15px/1.5 var(--sans);color:var(--ink-2);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 0 12px;padding:0 0 8px;min-width:0;}
+.lf-designer-page .lf-section-guide > summary {cursor:pointer;font:650 14px/1.5 var(--sans);color:var(--teal);padding:6px 0;min-height:32px;}
+.lf-designer-page .lf-section-guide > summary:focus-visible {outline:2px solid var(--teal);outline-offset:3px;}
+.lf-designer-page .lf-section-guide[open] > summary {margin-bottom:10px;}
+.lf-designer-page .lf-guide-steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 22px;list-style:none;margin:0;padding:4px 0 10px;}
+.lf-designer-page .lf-guide-steps li {display:flex;gap:12px;align-items:flex-start;min-width:0;}
+.lf-designer-page .lf-guide-icon {width:40px;height:40px;flex:0 0 40px;color:var(--teal);}
+.lf-designer-page .lf-guide-steps strong {font:700 15px/1.4 var(--sans);}
+.lf-designer-page .lf-section-guide p {font:400 14px/1.55 var(--sans);color:var(--muted);margin:3px 0 8px;max-width:100%;}
+.lf-designer-page .lf-guide-note {padding-left:12px;border-left:2px solid var(--line);margin:8px 0 4px!important;}
+.lf-designer-page .lf-compact-guide {margin:8px 0 12px;}
+.lf-designer-page .flow-inspector .lf-compact-guide {margin-top:14px;}
+.lf-designer-page .lf-well-guide {display:block;width:min(100%,230px);height:auto;color:var(--ink-2);margin:8px 0;}
+.lf-designer-page .lf-coordinate-details {margin-top:20px;}
+.lf-designer-page .coordinate-explainer {background:transparent;border:0;border-radius:0;margin:0;padding:8px 0 12px;}
+.lf-designer-page .coordinate-explainer p {font-size:14px;line-height:1.55;}
+.lf-designer-page .lab-main > .warning-box {background:transparent;border:0;border-left:2px solid var(--amber);border-radius:0;padding:8px 16px;color:var(--ink);}
+.lf-designer-page .lab-main > .warning-box p {color:var(--muted);font-size:14px;}
+@media (max-width:850px) {
+  .lf-designer-page .workbench-hero {grid-template-columns:1fr;gap:20px;}
+  .lf-designer-page .lf-tool-overview {border-left:0;border-top:1px solid var(--line);padding:16px 0 0;}
+  .lf-designer-page .lf-tool-overview ol {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:560px) {
+  .lf-designer-page .lf-tool-overview ol {grid-template-columns:1fr;}
+  .lf-designer-page .workbench-tabs button {font-size:13px;padding:10px 8px;}
+  .lf-designer-page .lf-quick-guide {padding-inline:11px;}
+  .lf-designer-page .lf-step-heading {gap:5px 9px;}
+}
+
+/* LabFlow designer polish: isolate margins and restore the review panels. */
+.lf-designer-page .lf-quick-guide {display:flow-root;margin:0;padding-bottom:12px;box-sizing:border-box;}
+.lf-designer-page .lf-quick-guide > .lf-section-guide {margin-block:0;}
+.lf-designer-page .lf-quick-guide + .lab-main {margin-top:0;}
+.lf-designer-page .lower-grid {display:grid;grid-template-columns:minmax(0,1fr)!important;gap:20px;align-items:start;}
+.lf-designer-page .lower-grid > :is(.code-panel,.analysis-panel) {background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:none;overflow:hidden;box-sizing:border-box;min-width:0;width:100%;grid-column:1/-1;}
+.lf-designer-page .lower-grid > .code-panel {order:0;}
+.lf-designer-page .lower-grid > .analysis-panel {order:1;}
+.lf-designer-page .lower-grid > :is(.code-panel,.analysis-panel) > .panel-header {padding:16px clamp(14px,2vw,22px);border-bottom:1px solid var(--line);background:var(--card);}
+.lf-designer-page .lower-grid > .analysis-panel .panel-header p {max-width:90ch;}
+/* The original textarea stays the input, source of truth and keyboard target.
+   The overlay is paint-only, has no pointer events and is hidden from AT. */
+.lf-designer-page {--lf-code-bg:#1e1e1e;--lf-code-fg:#d4d4d4;--lf-code-keyword:#569cd6;--lf-code-control:#c586c0;--lf-code-string:#ce9178;--lf-code-comment:#6a9955;--lf-code-number:#b5cea8;--lf-code-function:#dcdcaa;--lf-code-builtin:#4ec9b0;--lf-code-property:#9cdcfe;}
+html[data-theme="light"] .lf-designer-page,html[data-theme="bright"] .lf-designer-page,body.lf-designer-page[data-theme="light"],body.lf-designer-page[data-theme="bright"] {--lf-code-bg:#ffffff;--lf-code-fg:#24292e;--lf-code-keyword:#0000ff;--lf-code-control:#af00db;--lf-code-string:#a31515;--lf-code-comment:#008000;--lf-code-number:#098658;--lf-code-function:#795e26;--lf-code-builtin:#267f99;--lf-code-property:#001080;}
+.lf-designer-page .lf-code-shell {position:relative;display:block;min-width:0;width:100%;background:var(--lf-code-bg);}
+.lf-designer-page .lf-code-paint {position:absolute;overflow:hidden;pointer-events:none;z-index:0;color:var(--lf-code-fg);}
+.lf-designer-page .lf-code-paint pre {position:relative;display:block;box-sizing:border-box;margin:0;border:0;border-radius:0;background:transparent;color:inherit;white-space:pre;overflow:visible;overflow-wrap:normal;word-break:normal;max-width:none;min-width:100%;font:inherit;letter-spacing:inherit;tab-size:inherit;}
+.lf-designer-page .lf-code-shell > #codeEditor {display:block;position:relative;z-index:1;box-sizing:border-box;width:100%;min-height:320px;max-width:100%;margin:0;white-space:pre;overflow-wrap:normal;word-break:normal;tab-size:4;}
+.lf-designer-page .lf-code-shell.lf-highlight-ready > #codeEditor {background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent;caret-color:var(--lf-code-fg);}
+.lf-designer-page .lf-code-shell.lf-highlight-ready > #codeEditor::selection {background:#7295d05e;color:transparent;}
+.lf-designer-page .lf-code-shell:not(.lf-highlight-ready) .lf-code-paint {display:none;}
+.lf-designer-page .lf-code-paint .cm-keyword {color:var(--lf-code-keyword);}
+.lf-designer-page .lf-code-paint .lf-control {color:var(--lf-code-control);}
+.lf-designer-page .lf-code-paint :is(.cm-string,.cm-string-2) {color:var(--lf-code-string);}
+.lf-designer-page .lf-code-paint .cm-comment {color:var(--lf-code-comment);}
+.lf-designer-page .lf-code-paint .cm-number {color:var(--lf-code-number);}
+.lf-designer-page .lf-code-paint .cm-def {color:var(--lf-code-function);}
+.lf-designer-page .lf-code-paint .cm-builtin {color:var(--lf-code-builtin);}
+.lf-designer-page .lf-code-paint :is(.cm-property,.cm-variable-2) {color:var(--lf-code-property);}
+.lf-designer-page .lf-code-paint .cm-error {text-decoration:underline wavy var(--amber);}
+/* Visual labware picker: uses the original controls, not another deck model. */
+.lf-designer-page .lf-place-visual {margin:14px 0 18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start;}
+.lf-designer-page .lf-place-visual h4 {font:700 15px/1.35 var(--sans);margin:0 0 7px;color:var(--ink);}
+.lf-designer-page .lf-place-visual p {font:400 13px/1.5 var(--sans);margin:5px 0 10px;color:var(--muted);}
+.lf-designer-page .lf-labware-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:7px;max-height:248px;overflow:auto;padding:2px;}
+.lf-designer-page .lf-labware-choice,.lf-designer-page .lf-slot-choice {appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:0;padding:8px;text-align:center;font:500 12px/1.35 var(--sans);white-space:normal;overflow-wrap:anywhere;}
+.lf-designer-page .lf-labware-choice svg {width:64px;height:40px;color:var(--teal);flex-shrink:0;}
+.lf-designer-page .lf-labware-choice[aria-pressed=true],.lf-designer-page .lf-slot-choice[aria-pressed=true] {border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--card-2);}
+.lf-designer-page .lf-place-visual button:focus-visible,.lf-designer-page .lf-fix-links button:focus-visible {outline:2px solid var(--teal);outline-offset:2px;}
+.lf-designer-page .lf-labware-choice:disabled,.lf-designer-page .lf-slot-choice:disabled {opacity:.48;cursor:not-allowed;}
+.lf-designer-page .lf-placement-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:360px;}
+.lf-designer-page .lf-slot-choice {min-height:49px;position:relative;}
+.lf-designer-page .lf-slot-choice .lf-slot-label {font:700 13px var(--mono);}
+.lf-designer-page .lf-slot-choice.lf-drop-target {border:2px dashed var(--teal);}
+.lf-designer-page .lf-slot-trash {display:flex;align-items:center;justify-content:center;min-height:49px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font:500 12px var(--sans);}
+.lf-designer-page .lf-placement-summary {color:var(--ink-2);font:500 13px/1.45 var(--sans);margin:10px 0 0;}
+.lf-designer-page .lf-fix-links {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;}
+.lf-designer-page .lf-fix-links button {font:600 12px/1.4 var(--sans);padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--card-2);color:var(--teal);text-align:left;}
+.lf-designer-page .lf-fix-target {outline:2px solid var(--teal)!important;outline-offset:4px;scroll-margin-top:100px;}
+.lf-designer-page .lf-check-nav {margin:10px 16px 14px;}
+@media (max-width:750px) {.lf-designer-page .lf-place-visual {grid-template-columns:minmax(0,1fr);} .lf-designer-page .lf-code-shell > #codeEditor {min-height:280px;}}
