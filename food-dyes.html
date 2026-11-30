@@ -3,14 +3,18 @@
 <head>
   <script>try{const t=localStorage.getItem('lifefabs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05070d">
-  <title>Food Dye Electrophoresis Simulator — Lifefabs LabFlow</title>
+  <title>Electrophoresis Simulator | Lifefabs LabFlow</title>
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="styles-theme.css"><link rel="stylesheet" href="styles-ui-clarity.css"><link rel="stylesheet" href="styles-food-dyes.css">
   <script src="js/theme.js" defer></script><script src="js/tool-guide.js" defer></script><script src="js/food-dyes.js" defer></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><span><strong>Lifefabs LabFlow</strong><small>LABFLOW / HYBRID LAB</small></span></a><nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="ot2.html">OT-2 protocol lab</a><a class="active" href="food-dyes.html">Food-dye simulation</a></nav><span class="header-chip">PHYSICS-BASED MODEL</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme" aria-pressed="false"><span class="theme-toggle-icon">☼</span><span class="theme-toggle-label">Bright mode</span></button></header>
+<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="assets/lifefabs-logo-light.svg" data-logo-dark="assets/lifefabs-logo-light.svg" data-logo-light="assets/lifefabs-logo-dark.svg" alt=""><span><strong>Lifefabs LabFlow</strong></span></a><nav class="top-nav" aria-label="Main navigation"><a href="ot2.html">Opentrons Protocol Designer</a><a class="active" href="food-dyes.html">Electrophoresis Simulator</a></nav><!---<span class="header-chip">PHYSICS-BASED MODEL</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme" aria-pressed="false"><span class="theme-toggle-icon">☼</span><span class="theme-toggle-label">Bright mode</span></button>---></header>
 <main class="dye-main">
- <section class="dye-hero"><p class="eyebrow">WEEK 02 / FRUGAL ELECTROPHORESIS TRACK</p><h1>Food dye <em>electrophoresis</em> lab</h1><p>Choose real E-number colorants, combine mixtures, set agarose concentration and electric field, then follow simulated bands across the gel. Transparent equations; adjustable, <strong>not experimentally calibrated</strong> dye mobilities.</p></section>
+ <section class="dye-hero">
+     <!--<p class="eyebrow">WEEK 02 / FRUGAL ELECTROPHORESIS TRACK</p>-->
+     <h1><em>Electrophoresis</em> Simulator</h1>
+     <p>Choose real E-number colorants, combine mixtures, set agarose concentration and electric field, then follow simulated bands across the gel. Transparent equations; adjustable, <strong>not experimentally calibrated</strong> dye mobilities.</p>
+ </section>
  <div class="dye-layout">
   <section class="dye-controls dye-panel" aria-labelledby="conditionsTitle">
     <h2 id="conditionsTitle">01 · Experiment settings</h2>
