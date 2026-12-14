@@ -1,0 +1,64 @@
+/* DETECTR page layout — use the same outer shell as .dye-main and
+   .dye-hero in styles-food-dyes.css. Keep all assay controls scoped here. */
+.detectr-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px clamp(18px, 3vw, 48px) 70px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.detectr-intro {
+  margin: 12px 0 24px;
+}
+.detectr-intro h1 {
+  font-family: var(--display);
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: inherit;
+  margin: 10px 0;
+}
+.detectr-intro > p {
+  max-width: 1050px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.detectr-intro > p.detectr-muted {
+  font-size: 13px;
+  line-height: 1.65;
+}
+/* Existing simulator components. */
+.detectr-muted{color:var(--muted);font-size:14px}
+.detectr-section{padding:26px 0;border-top:1px solid var(--line)}
+.detectr-section h2{font-size:clamp(19px,2.1vw,26px);margin-bottom:18px}
+.detectr-section h2 span{display:inline-block;font:12px var(--mono);color:var(--teal);margin-right:12px}
+.detectr-section h3{font-size:15px}
+.detectr-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start}
+.detectr-fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.detectr-main label{display:block;font-weight:600;font-size:14px}
+.detectr-main select,.detectr-main input[type=text]{display:block;width:100%;background:var(--card);color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+.detectr-main input[type=range]{width:100%;display:block;margin:10px 0;accent-color:var(--teal)}
+.detectr-main output{float:right;color:var(--teal);font-family:var(--mono)}
+.detectr-main details{margin:14px 0;padding:10px 0;border-bottom:1px solid var(--line)}
+.detectr-main summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600}
+.detectr-main details p{margin:12px 0}
+.detectr-note{background:var(--card-2);margin-bottom:26px;padding:14px;border-left:3px solid var(--teal);font-size:14px}
+.detectr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.detectr-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:18px}
+.detectr-strips,.detectr-graph{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.detectr-strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}
+.detectr-strips h3{min-height:2.6em;margin-bottom:4px}
+.detectr-strips canvas{display:block;max-width:160px;width:100%;height:auto;margin:auto}
+.detectr-strips p{font-size:13px;color:var(--muted);margin:8px 0 0}
+.detectr-graph canvas{width:100%;height:auto;display:block}
+.detectr-legend{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:12px}
+.detectr-legend span:before{content:'';display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px;background:currentColor}
+.detectr-legend .target:before{background:#548ce5}
+.detectr-legend .control:before{background:#c35391}
+.detectr-legend .threshold:before{background:#d49c48}
+.detectr-time{margin:18px 0}
+.detectr-main [hidden]{display:none!important}
+.detectr-main input[type=file]{max-width:100%;margin:8px 0 14px;display:block}
+.detectr-main button:focus-visible,.detectr-main summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:850px){.detectr-bench,.detectr-fields,.detectr-fields.three{grid-template-columns:minmax(0,1fr)}
+.detectr-main .detectr-section{padding:22px 0}
+.detectr-strips canvas{max-width:130px}}

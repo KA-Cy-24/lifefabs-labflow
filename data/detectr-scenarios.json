@@ -1,0 +1,7 @@
+[
+  {"id":"viral","name":"Viral diagnostics","context":"Explore how a virtual sample and water control differ in a conceptual diagnostic assay."},
+  {"id":"resistance","name":"Antibiotic resistance","context":"Discuss why specificity matters in resistance-marker detection."},
+  {"id":"food","name":"Food safety and agriculture","context":"Discuss the role of portable screening in food and environmental testing."},
+  {"id":"oncology","name":"Oncology","context":"Explore the conceptual distinction between two closely related target states."},
+  {"id":"custom","name":"Your own template","context":"Describe a classroom scenario using abstract model inputs. No sequence analysis is performed."}
+]

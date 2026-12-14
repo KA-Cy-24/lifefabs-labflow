@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "maximum_signal": 849.9999999993701,
+    "rate_coefficient": 0.25000000000002426,
+    "noise_coefficient": 0.34999999999992715,
+    "single_penalty": 0.15000000000021615,
+    "multiple_penalty": 0.025000000000047252,
+    "baseline_signal": 12.000000000084217
+  },
+  "converged": true,
+  "message": "`gtol` termination condition is satisfied.",
+  "jacobian_rank": 6,
+  "fitted_parameter_count": 6,
+  "model": "simulations.models.detectr_models:detectr_model",
+  "method": "least_squares",
+  "data_sha256": "6e00b37592e5c404911f3f76e54915825164135e3716ec5312a7361ca9bfbe9a",
+  "training": {
+    "rmse": 1.750859962633005e-09,
+    "mae": 9.811121086631684e-10,
+    "r2": 1.0,
+    "n": 126
+  },
+  "validation": {
+    "rmse": 2.5071235068719086e-09,
+    "mae": 1.9061932772975374e-09,
+    "r2": 1.0,
+    "n": 36
+  },
+  "group": "experiment_id",
+  "seed": 42,
+  "note": "Fit to supplied CSV; not independent diagnostic validation."
+}
